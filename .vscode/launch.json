@@ -1,0 +1,118 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🧩 Launch HEIDE Extension Host",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/heide-submodule/extensions/vscode"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/heide-submodule/extensions/vscode/out/**/*.js"
+      ],
+      "preLaunchTask": "🚀 Start All Dev Servers",
+      "sourceMaps": true,
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    },
+    {
+      "name": "📱 Attach to HEIDE App",
+      "type": "node",
+      "request": "attach",
+      "port": 9229,
+      "restart": true,
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceFolder}/heide-app/out/**/*.js"
+      ],
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    },
+    {
+      "name": "🚀 Attach to HEIDE-Roo-Code",
+      "type": "node",
+      "request": "attach",
+      "port": 9230,
+      "restart": true,
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceFolder}/HEIDE-Roo-Code/dist/**/*.js"
+      ],
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    },
+    {
+      "name": "🧩 Run Submodule GUI Dev",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/heide-submodule/gui",
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    },
+    {
+      "name": "🧩 Run Submodule Extension Watch",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run esbuild-watch",
+      "cwd": "${workspaceFolder}/heide-submodule/extensions/vscode",
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    },
+    {
+      "name": "📱 Run HEIDE App Watch",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run watch",
+      "cwd": "${workspaceFolder}/heide-app",
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    },
+    {
+      "name": "🚀 Run Roo Code Watch",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run watch",
+      "cwd": "${workspaceFolder}/HEIDE-Roo-Code",
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    },
+    {
+      "name": "🚀 Run Roo Code Dev",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/HEIDE-Roo-Code",
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    },
+    {
+      "name": "🧩 Run Submodule TSC Watch",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run tsc-watch",
+      "cwd": "${workspaceFolder}/heide-submodule/extensions/vscode",
+      "skipFiles": ["<node_internals>/**"],
+      "killBehavior": "polite"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "🚀 Start All Dev Processes",
+      "configurations": [
+        "🧩 Run Submodule GUI Dev",
+        "🧩 Run Submodule Extension Watch",
+        "🧩 Run Submodule TSC Watch",
+        "📱 Run HEIDE App Watch",
+        "🚀 Run Roo Code Watch",
+        "🚀 Run Roo Code Dev"
+      ],
+      "presentation": {
+        "group": "",
+        "order": 2
+      },
+      "stopAll": true
+    }
+  ]
+}

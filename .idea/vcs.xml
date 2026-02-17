@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/HEIDE-Roo-Code" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/heide-landing-page" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/heide-app" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/heide-documentation" vcs="Git" />
+  </component>
+</project>
